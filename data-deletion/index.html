@@ -99,11 +99,12 @@
           Контакт: <strong>artem.podrushnyak@gmail.com</strong>
         </p>
         <p>
-          В «Who Is AI?» нет аккаунтов: входить некуда и закрывать нечего.
-          Почти всё, что игра о вас знает, лежит на вашем же устройстве, а
-          то немногое, что доходит до наших серверов, стирается само в
-          течение суток. Ниже — все места, где могут оказаться ваши
-          данные, и как каждое из них очищается.
+          В «Who Is AI?» нет аккаунтов: регистрация не требуется, профиль
+          не создаётся. Большая часть данных хранится только на вашем
+          устройстве; то, что передаётся на наши серверы, удаляется
+          автоматически в течение 24 часов. Ниже перечислены все места, где
+          могут находиться ваши данные, и порядок удаления для каждого из
+          них.
         </p>
 
         <h2>1. Что можно удалить самому, прямо сейчас</h2>
@@ -119,10 +120,10 @@
           </li>
           <li>
             <strong>Своё место в онлайн-комнате.</strong> Выход из комнаты
-            в лобби удаляет место вместе с ником сразу. Если выйти уже во
-            время партии, место остаётся помеченным как офлайн — иначе
-            развалится состояние идущей игры, — и исчезает вместе с
-            комнатой.
+            в лобби удаляет место вместе с ником сразу. При выходе во
+            время партии место остаётся помеченным как офлайн — это
+            необходимо для целостности состояния идущей партии — и
+            удаляется вместе с комнатой.
           </li>
           <li>
             <strong>Рекламный идентификатор.</strong> Сбросьте или удалите
@@ -141,24 +142,23 @@
           </p>
         </div>
         <p>
-          Укажите <strong>код комнаты из 6 символов</strong>, если хотите,
-          чтобы мы закрыли её раньше срока — например, вы вышли из партии и
-          не хотите, чтобы введённый ник оставался в её состоянии до конца
-          суток. Мы закроем комнату; состояние в любом случае стирается не
-          позднее 24 часов с момента её создания.
+          Укажите <strong>код комнаты из 6 символов</strong>, если её нужно
+          закрыть досрочно — например, после выхода из партии, чтобы
+          введённый ник не оставался в состоянии комнаты до её
+          автоматического удаления. Мы закроем комнату; в любом случае её
+          состояние удаляется не позднее 24 часов с момента создания.
         </p>
         <p>
           Отвечаем в течение 1–3 рабочих дней.
         </p>
         <p>
-          Об остальном писать бессмысленно, и честнее сказать это прямо:
-          события аналитики и отчёты о сбоях обезличены и привязаны к
-          идентификатору установки, а не к человеку. Связки «вы → запись»
-          не существует ни у нас, ни у Google, поэтому выборочно удалить
-          такие данные по обращению нельзя — ни нам, ни по нашей просьбе.
-          Что действительно работает: удалить приложение. Сбор
-          прекращается, идентификатор установки перестаёт существовать, а
-          всё уже собранное истекает по срокам из таблицы ниже.
+          События аналитики и отчёты о сбоях обезличены и привязаны к
+          идентификатору установки, а не к пользователю. Соответствия между
+          обращением и конкретной записью не существует ни у нас, ни у
+          Google, поэтому удалить такие данные выборочно по запросу
+          невозможно. Сбор прекращается при удалении приложения:
+          идентификатор установки перестаёт существовать, а собранные ранее
+          данные удаляются по срокам из таблицы ниже.
         </p>
 
         <h2>3. Что удаляется, что остаётся и на какой срок</h2>
@@ -194,8 +194,8 @@
               <td>Автоматически через 24 часа</td>
             </tr>
             <tr>
-              <td>Счётчик частоты обращений к серверу, в ключе которого
-                стоит IP-адрес</td>
+              <td>Счётчик частоты обращений к серверу, ключ которого
+                содержит IP-адрес</td>
               <td>Наше хранилище (Cloudflare KV)</td>
               <td>Автоматически, не позднее часа</td>
             </tr>
@@ -209,15 +209,15 @@
               <td>Отчёты о сбоях (Firebase Crashlytics)</td>
               <td>Google, по нашему поручению</td>
               <td>90 дней. Обезличены и не связаны с личностью, поэтому
-                удалить их для одного человека нельзя; сбор прекращается с
-                удалением приложения</td>
+                не могут быть удалены для отдельного пользователя; сбор
+                прекращается при удалении приложения</td>
             </tr>
             <tr>
               <td>События аналитики (Firebase Analytics)</td>
               <td>Google, по нашему поручению</td>
               <td>Обезличены, привязаны к идентификатору установки; сбор
-                прекращается с удалением приложения, сроки хранения — на
-                стороне Google</td>
+                прекращается при удалении приложения, сроки хранения
+                определяет Google</td>
             </tr>
             <tr>
               <td>Рекламный идентификатор и данные о показах (AdMob)</td>
@@ -229,9 +229,9 @@
             <tr>
               <td>Покупка внутри приложения</td>
               <td>Google Play / Apple</td>
-              <td>На стороне магазина: чек нужен, чтобы вы могли
-                восстановить покупку. Мы храним только локальный признак
-                того, что она совершена</td>
+              <td>На стороне магазина: чек необходим для восстановления
+                покупки. Мы храним только локальный признак того, что она
+                совершена</td>
             </tr>
           </table>
         </div>
@@ -254,11 +254,11 @@
           Contact: <strong>artem.podrushnyak@gmail.com</strong>
         </p>
         <p>
-          Who Is AI? has no accounts: there is nothing to sign in to and no
-          profile to close. Almost everything the game knows about you sits
-          on your own device, and the little that reaches our servers
-          erases itself within a day. What follows is every place your data
-          can be, and how each of them is emptied.
+          Who Is AI? has no accounts: no registration is required and no
+          profile is created. Most data is stored on your device only; what
+          is transmitted to our servers is deleted automatically within
+          24 hours. Listed below is every place your data can be, and the
+          deletion procedure for each of them.
         </p>
 
         <h2>1. What you can delete yourself, right now</h2>
@@ -275,9 +275,9 @@
           <li>
             <strong>Your seat in an online room.</strong> Leaving a room
             from the lobby removes the seat, nickname included, right away.
-            Leaving mid-match keeps the seat marked offline — otherwise the
-            running game's state falls apart — and it disappears together
-            with the room.
+            Leaving mid-match keeps the seat marked offline — this is
+            required for the integrity of the running match's state — and
+            it is removed together with the room.
           </li>
           <li>
             <strong>Your advertising identifier.</strong> Reset or delete
@@ -295,23 +295,22 @@
           </p>
         </div>
         <p>
-          Include the <strong>6-character room code</strong> if you want a
-          room closed ahead of time — say you left a match and would rather
-          the nickname you typed did not sit in its state for the rest of
-          the day. We will close the room; its state is erased no later
-          than 24 hours after the room was created in any case.
+          Include the <strong>6-character room code</strong> if a room needs
+          to be closed ahead of schedule — for example, after leaving a
+          match, so that the nickname you entered does not remain in the
+          room's state until it is deleted automatically. We will close the
+          room; in any case its state is deleted no later than 24 hours
+          after the room was created.
         </p>
         <p>We reply within 1-3 business days.</p>
         <p>
-          Writing about anything else would not help, and it is fairer to
-          say so plainly: analytics events and crash reports are
-          de-identified and tied to an installation identifier, not to a
-          person. No "you → record" link exists, on our side or Google's,
-          so such data cannot be deleted selectively on request — not by
-          us, and not at our request either. What does work: delete the
-          app. Collection stops, the installation identifier ceases to
-          exist, and whatever was already collected expires on the
-          schedule in the table below.
+          Analytics events and crash reports are de-identified and tied to
+          an installation identifier rather than to a user. No
+          correspondence between a request and a specific record exists, on
+          our side or Google's, so such data cannot be deleted selectively
+          on request. Collection stops when the app is deleted: the
+          installation identifier ceases to exist, and data collected
+          earlier is deleted on the schedule in the table below.
         </p>
 
         <h2>3. What is deleted, what is kept, and for how long</h2>
@@ -348,7 +347,7 @@
               <td>Automatically after 24 hours</td>
             </tr>
             <tr>
-              <td>The request rate counter whose key carries the IP
+              <td>The request rate counter whose key contains the IP
                 address</td>
               <td>Our storage (Cloudflare KV)</td>
               <td>Automatically, within an hour at the latest</td>
@@ -363,15 +362,15 @@
               <td>Crash reports (Firebase Crashlytics)</td>
               <td>Google, on our behalf</td>
               <td>90 days. De-identified and not tied to a person, so they
-                cannot be deleted for one user; collection stops when you
-                delete the app</td>
+                cannot be deleted for an individual user; collection stops
+                when the app is deleted</td>
             </tr>
             <tr>
               <td>Analytics events (Firebase Analytics)</td>
               <td>Google, on our behalf</td>
               <td>De-identified, tied to an installation identifier;
-                collection stops when you delete the app, and Google
-                applies its own retention</td>
+                collection stops when the app is deleted, and retention
+                periods are determined by Google</td>
             </tr>
             <tr>
               <td>Advertising identifier and impression data (AdMob)</td>
@@ -383,9 +382,9 @@
             <tr>
               <td>In-app purchase</td>
               <td>Google Play / Apple</td>
-              <td>On the store's side: the receipt is what lets you restore
-                the purchase. We keep only a local flag saying it
-                happened</td>
+              <td>On the store's side: the receipt is required in order to
+                restore the purchase. We keep only a local flag recording
+                that it took place</td>
             </tr>
           </table>
         </div>
