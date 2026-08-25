@@ -108,7 +108,7 @@
         <p class="meta">
           Приложение: <strong>Who Is AI?</strong><br />
           Дата вступления в силу: <strong>24 марта 2026</strong><br />
-          Последнее обновление: <strong>8 мая 2026</strong>
+          Последнее обновление: <strong>25 августа 2026</strong>
         </p>
         <p>
           Настоящая Политика конфиденциальности описывает, как
@@ -142,12 +142,14 @@
             покупки);
           </li>
           <li>
-            локальные служебные счетчики для логики показа рекламы и подсказок.
+            локальные служебные счетчики для логики показа рекламы и подсказок;
           </li>
+          <li>ник для онлайн-режима, если вы его вводили.</li>
         </ul>
         <p>
           Эти данные используются для работы функций приложения и не
-          отправляются на наш собственный сервер.
+          отправляются на наш собственный сервер, за исключением того, что
+          описано в п. 2.3.
         </p>
 
         <h3>2.2. Сторонние сервисы</h3>
@@ -156,20 +158,24 @@
           <li>Google Mobile Ads (AdMob) для показа рекламы;</li>
           <li>Firebase Analytics для аналитики использования приложения;</li>
           <li>
+            Firebase Crashlytics — сбор отчётов о сбоях для диагностики
+            стабильности приложения. При падении или необработанной ошибке
+            передаются стек вызовов, состояние приложения на момент сбоя,
+            технические характеристики устройства, версия приложения и
+            сгенерированный идентификатор установки (Crashlytics installation
+            UUID). Отчёты не содержат имени, адреса электронной почты, ника и
+            других данных, по которым вас можно опознать.
+          </li>
+          <li>
             Google Play Billing и Apple In-App Purchase для покупок в
             приложении.
           </li>
           <li>
             Cloudflare Workers, Cloudflare KV и Cloudflare Durable Objects —
             хостинг и инфраструктура нашего собственного бэкенда
-            (онлайн-комнаты, обработка платежей в Telegram Mini App).
-            Cloudflare обрабатывает технические данные соединения
-            (IP-адрес, заголовки запросов) для маршрутизации трафика.
-          </li>
-          <li>
-            Telegram Bot API — приём платежей звёздами Telegram и
-            отправка сервисных уведомлений (только в Telegram Mini
-            App-версии).
+            (онлайн-комнаты). Cloudflare обрабатывает технические данные
+            соединения (IP-адрес, заголовки запросов) для маршрутизации
+            трафика.
           </li>
         </ul>
         <p>
@@ -200,7 +206,15 @@
           </li>
           <li>
             случайно сгенерированный токен для повторного подключения
-            при разрыве сети.
+            при разрыве сети;
+          </li>
+          <li>
+            IP-адрес запроса — используется только для ограничения
+            частоты обращений к серверу (защита от автоматических
+            злоупотреблений). Он попадает исключительно в технический
+            счётчик запросов, который удаляется автоматически не позднее
+            чем через час, и не связывается ни с вашим ником, ни с
+            игровой сессией.
           </li>
         </ul>
         <p>
@@ -225,7 +239,7 @@
         <h3>2.5. Прозрачность трекинга на iOS</h3>
         <p>
           На iOS приложение использует Apple App Tracking
-          Transparency (ATT). При первом запуске iOS показывает
+          Transparency (ATT). При запуске приложения iOS показывает
           системный запрос на разрешение отслеживания вашей
           активности в приложениях и на сайтах других компаний.
           Если вы выберете «Попросить не отслеживать»,
@@ -235,7 +249,9 @@
           в полном объёме независимо от вашего выбора. Изменить
           выбор можно в любой момент: <strong>Настройки →
           Конфиденциальность и безопасность → Отслеживание →
-          Who is AI?</strong>
+          Who is AI?</strong> Если сначала показывается запрос
+          согласия на рекламу, системный запрос ATT появится сразу
+          после него или при следующем запуске.
         </p>
 
         <h2>3. Цели обработки</h2>
@@ -244,6 +260,7 @@
           <li>сохранение пользовательских настроек;</li>
           <li>показ рекламы в бесплатной версии;</li>
           <li>аналитика использования и улучшение стабильности приложения;</li>
+          <li>диагностика сбоев и устранение ошибок в приложении;</li>
           <li>обработка и восстановление покупок;</li>
           <li>соблюдение требований магазинов приложений и закона.</li>
         </ul>
@@ -257,8 +274,7 @@
           <li>поставщикам рекламы и платежной инфраструктуры;</li>
           <li>
             провайдеру хостинга нашего бэкенда (Cloudflare) — для работы
-            серверной части онлайн-режима и обработки платежей в
-            Telegram Mini App;
+            серверной части онлайн-режима;
           </li>
           <li>
             другим игрокам, находящимся с вами в одной онлайн-комнате —
@@ -282,6 +298,14 @@
             Локальные учётные данные онлайн-комнаты (код комнаты, токен)
             хранятся на устройстве до 2 часов и затем стираются
             автоматически.
+          </li>
+          <li>
+            Технические счётчики ограничения частоты запросов (см. п. 2.3)
+            хранятся на нашем бэкенде не более часа.
+          </li>
+          <li>
+            Отчёты о сбоях хранятся в Firebase Crashlytics не более 90 дней с
+            момента получения и затем удаляются автоматически.
           </li>
           <li>
             Данные, обрабатываемые сторонними провайдерами (реклама/платежи),
@@ -343,7 +367,7 @@
             >
           </li>
           <li>
-            Firebase Analytics:
+            Firebase (Analytics, Crashlytics):
             <a href="https://firebase.google.com/support/privacy"
               >https://firebase.google.com/support/privacy</a
             >
@@ -360,12 +384,6 @@
               >https://www.cloudflare.com/privacypolicy/</a
             >
           </li>
-          <li>
-            Telegram Privacy Policy:
-            <a href="https://telegram.org/privacy"
-              >https://telegram.org/privacy</a
-            >
-          </li>
         </ul>
       </section>
 
@@ -374,7 +392,7 @@
         <p class="meta">
           App: <strong>Who Is AI?</strong><br />
           Effective date: <strong>March 24, 2026</strong><br />
-          Last updated: <strong>May 8, 2026</strong>
+          Last updated: <strong>August 25, 2026</strong>
         </p>
         <p>
           This Privacy Policy explains how
@@ -404,11 +422,12 @@
           <li>player names entered by the user;</li>
           <li>language and sound preferences;</li>
           <li>local monetization flags (for example, purchase entitlement);</li>
-          <li>local counters used for ad and prompt logic.</li>
+          <li>local counters used for ad and prompt logic;</li>
+          <li>the online nickname, if you have entered one.</li>
         </ul>
         <p>
           This information is used to run app features and is not sent to our
-          own backend server.
+          own backend server, except as described in section 2.3.
         </p>
 
         <h3>2.2. Third-party services</h3>
@@ -417,18 +436,22 @@
           <li>Google Mobile Ads (AdMob) for advertising;</li>
           <li>Firebase Analytics for usage analytics;</li>
           <li>
+            Firebase Crashlytics — crash reporting used to diagnose the
+            stability of the app. When the app crashes or hits an unhandled
+            error, the report contains the stack trace, the app state at the
+            moment of the failure, technical device characteristics, the app
+            version, and a generated installation identifier (Crashlytics
+            installation UUID). Reports carry no name, e-mail address,
+            nickname, or other data that identifies you.
+          </li>
+          <li>
             Google Play Billing and Apple In-App Purchase for in-app purchases.
           </li>
           <li>
             Cloudflare Workers, Cloudflare KV, and Cloudflare Durable Objects
-            — hosting and infrastructure for our own backend (online rooms
-            and Telegram Mini App payments). Cloudflare processes
-            connection-level technical data (IP address, request headers) to
-            route traffic.
-          </li>
-          <li>
-            Telegram Bot API — to accept Telegram Stars payments and send
-            service notifications (Telegram Mini App version only).
+            — hosting and infrastructure for our own backend (online rooms).
+            Cloudflare processes connection-level technical data (IP address,
+            request headers) to route traffic.
           </li>
         </ul>
         <p>
@@ -456,7 +479,14 @@
           </li>
           <li>
             a randomly generated token used to reconnect after a network
-            interruption.
+            interruption;
+          </li>
+          <li>
+            the IP address of the request — used solely to rate-limit
+            requests to the server (protection against automated abuse).
+            It goes into a technical request counter only, which is deleted
+            automatically within an hour at the latest, and it is not linked
+            to your nickname or to your game session.
           </li>
         </ul>
         <p>
@@ -479,15 +509,17 @@
         <h3>2.5. Tracking transparency on iOS</h3>
         <p>
           On iOS, the app uses Apple's App Tracking Transparency
-          (ATT) framework. The first time you open the app, iOS
-          displays a system prompt asking whether you allow the app
+          (ATT) framework. When you open the app, iOS displays a
+          system prompt asking whether you allow the app
           to track your activity across other companies' apps and
           websites. If you tap "Ask App Not to Track", the app
           will not access your advertising identifier (IDFA), and
           you will see only non-personalized ads. The app continues
           to work in full regardless of your choice. You can change
           this preference at any time in <strong>Settings → Privacy
-          &amp; Security → Tracking → Who is AI?</strong>
+          &amp; Security → Tracking → Who is AI?</strong> If the ad
+          consent request is shown first, the ATT prompt appears right
+          after it or on the next launch.
         </p>
 
         <h2>3. Why data is used</h2>
@@ -496,6 +528,7 @@
           <li>to save user preferences;</li>
           <li>to show ads in the free version;</li>
           <li>to analyze app usage and improve stability;</li>
+          <li>to diagnose crashes and fix errors in the app;</li>
           <li>to process and restore purchases;</li>
           <li>to comply with store and legal requirements.</li>
         </ul>
@@ -506,8 +539,7 @@
           <li>with advertising and payment infrastructure providers;</li>
           <li>
             with our backend hosting provider (Cloudflare) — to operate the
-            server side of the online mode and to process Telegram Mini App
-            payments;
+            server side of the online mode;
           </li>
           <li>
             with other players in the same online room — in the scope
@@ -530,6 +562,14 @@
             Local online-room credentials (room code, session token) are
             retained on the device for up to 2 hours and then erased
             automatically.
+          </li>
+          <li>
+            Technical rate-limiting counters (see section 2.3) are retained
+            on our backend for up to one hour.
+          </li>
+          <li>
+            Crash reports are retained in Firebase Crashlytics for up to
+            90 days from receipt and are then deleted automatically.
           </li>
           <li>
             Data processed by third parties (ads/payments) is retained under
@@ -589,7 +629,7 @@
             >
           </li>
           <li>
-            Firebase Analytics:
+            Firebase (Analytics, Crashlytics):
             <a href="https://firebase.google.com/support/privacy"
               >https://firebase.google.com/support/privacy</a
             >
@@ -604,12 +644,6 @@
             Cloudflare Privacy Policy:
             <a href="https://www.cloudflare.com/privacypolicy/"
               >https://www.cloudflare.com/privacypolicy/</a
-            >
-          </li>
-          <li>
-            Telegram Privacy Policy:
-            <a href="https://telegram.org/privacy"
-              >https://telegram.org/privacy</a
             >
           </li>
         </ul>
