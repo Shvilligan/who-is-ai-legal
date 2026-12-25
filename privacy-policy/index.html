@@ -189,6 +189,15 @@
             соединения (IP-адрес, заголовки запросов) для маршрутизации
             трафика.
           </li>
+          <li>
+            Резервный сервер-ретранслятор (relay) — в сетях, где наш бэкенд
+            напрямую недоступен, трафик онлайн-комнат идёт через сервер,
+            который мы администрируем у стороннего хостинг-провайдера; он
+            может находиться за пределами вашей страны. Тогда через него
+            проходит всё, что приложение отправляет на наш бэкенд (п. 2.3).
+            Журнала запросов он не ведёт — только короткие записи об ошибках
+            неудавшихся запросов (раздел 5).
+          </li>
         </ul>
         <p>
           Эти сервисы могут обрабатывать технические данные устройства и данные
@@ -314,6 +323,11 @@
           <li>
             Технические счётчики ограничения частоты запросов (см. п. 2.3)
             хранятся на нашем бэкенде не более часа.
+          </li>
+          <li>
+            Записи об ошибках запросов на сервере-ретрансляторе (п. 2.2)
+            хранятся до 14 дней; сетевой адрес и параметры запроса удаляются
+            из них в течение часа.
           </li>
           <li>
             Отчёты о сбоях хранятся в Firebase Crashlytics не более 90 дней с
@@ -489,6 +503,14 @@
             Cloudflare processes connection-level technical data (IP address,
             request headers) to route traffic.
           </li>
+          <li>
+            Fallback relay server — on networks where our backend cannot be
+            reached directly, the traffic of online rooms goes through a
+            server that we run with a third-party hosting provider; it can be
+            located outside your country. Everything the app sends to our
+            backend (2.3) then passes through it. It keeps no request logs,
+            only short error records of failed requests (section 5).
+          </li>
         </ul>
         <p>
           These providers may process technical and interaction data (for
@@ -602,6 +624,11 @@
           <li>
             Technical rate-limiting counters (see section 2.3) are retained
             on our backend for up to one hour.
+          </li>
+          <li>
+            Error records of failed requests on the relay server (2.2) are
+            kept for up to 14 days; the network address and the request's
+            parameters are removed from them within an hour.
           </li>
           <li>
             Crash reports are retained in Firebase Crashlytics for up to
