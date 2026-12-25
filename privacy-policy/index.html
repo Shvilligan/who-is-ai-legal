@@ -156,6 +156,18 @@
         <p>Приложение использует сторонние SDK/сервисы:</p>
         <ul>
           <li>Google Mobile Ads (AdMob) для показа рекламы;</li>
+          <li>
+            Рекламная сеть Яндекса (Yandex Mobile Ads SDK) — показ рекламы
+            там, где у AdMob нет своей: AdMob передаёт такой запрос Яндексу
+            через медиацию AdMob, и мы используем это только для игроков в
+            России. Яндекс получает те же данные запроса, что и AdMob
+            (рекламный идентификатор, IP-адрес, сведения об устройстве и
+            приложении, показанные и нажатые объявления), и диагностические
+            данные о работе своего SDK, и обрабатывает их по своей политике
+            конфиденциальности. На iOS ваш выбор по отслеживанию (п. 2.5)
+            распространяется и на него. Приложение никогда не передаёт Яндексу
+            ник, имена игроков и ход партии;
+          </li>
           <li>Firebase Analytics для аналитики использования приложения;</li>
           <li>
             Firebase Crashlytics — сбор отчётов о сбоях для диагностики
@@ -341,8 +353,8 @@
         <h2>8. Международная передача данных</h2>
         <p>
           Сторонние провайдеры могут обрабатывать данные на серверах за
-          пределами вашей страны в соответствии с применимыми правовыми
-          механизмами и своими политиками.
+          пределами вашей страны (Яндекс — в России) в соответствии с
+          применимыми правовыми механизмами и своими политиками.
         </p>
 
         <h2>9. Безопасность</h2>
@@ -370,6 +382,12 @@
             AdMob:
             <a href="https://support.google.com/admob/answer/6128543"
               >https://support.google.com/admob/answer/6128543</a
+            >
+          </li>
+          <li>
+            Yandex Privacy Policy:
+            <a href="https://yandex.ru/legal/confidential/"
+              >https://yandex.ru/legal/confidential/</a
             >
           </li>
           <li>
@@ -440,6 +458,18 @@
         <p>The app uses third-party SDKs/services:</p>
         <ul>
           <li>Google Mobile Ads (AdMob) for advertising;</li>
+          <li>
+            Yandex Advertising Network (Yandex Mobile Ads SDK) — to show ads
+            where AdMob has none of its own: AdMob passes such a request to
+            Yandex through AdMob mediation, and we use this only for players
+            in Russia. Yandex then receives the same kind of ad-request data
+            as AdMob (advertising identifier, IP address, device and app
+            information, the ads shown and tapped) and diagnostic data about
+            how its SDK works, and processes it under its own privacy policy.
+            On iOS your tracking choice (2.5) applies to it as well. The app
+            never sends Yandex your nickname, player names, or anything about
+            a match;
+          </li>
           <li>Firebase Analytics for usage analytics;</li>
           <li>
             Firebase Crashlytics — crash reporting used to diagnose the
@@ -610,7 +640,8 @@
         <h2>8. International transfers</h2>
         <p>
           Third-party providers may process data on servers outside your country
-          under applicable legal transfer mechanisms and their own policies.
+          (Yandex, in Russia) under applicable legal transfer mechanisms and
+          their own policies.
         </p>
 
         <h2>9. Security</h2>
@@ -638,6 +669,12 @@
             AdMob:
             <a href="https://support.google.com/admob/answer/6128543"
               >https://support.google.com/admob/answer/6128543</a
+            >
+          </li>
+          <li>
+            Yandex Privacy Policy:
+            <a href="https://yandex.com/legal/confidential/"
+              >https://yandex.com/legal/confidential/</a
             >
           </li>
           <li>
